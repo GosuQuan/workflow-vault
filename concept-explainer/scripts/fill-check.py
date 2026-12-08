@@ -54,7 +54,7 @@ fills = {
     "片型：讲解片，有配音": "做到了，全片（讲解片，配音驱动时间轴）",
     "生活化例子必须和概念对得上": "做到了，" + span_of_type("example"),
     "数字自洽": "做到了，" + span_of_type("numbers"),
-    "片尾风险提示": "到了，" + span_of_type("risk"),
+    "片尾风险提示": "做到了，" + span_of_type("risk"),
 }
 
 

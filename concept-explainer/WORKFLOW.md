@@ -70,6 +70,8 @@ tools/tts.py full 合成完会自动转写核对，报三类差异：英文词�
 交付说明里要如实写检查方式：看的是静帧、总览图、洋葱皮、波形、响度测量和转写，
 **没有**整片播放、**没有**用耳朵听。
 
+24. **讲价格走势的概念，画面上要有蜡烛图。** K 线、均线、MACD、RSI、支撑压力位、成交量、趋势判断这一类，用 chart 类型 + PROP.kchart（数据驱动：一根蜡烛 = 开高低收四价），不要只让文字讲。data 里的价格区间要接得上，vol 给成交量，ma 给均线周期，右侧 points 标注关键位置。`concepts/specs/candlestick.json` 是现成的范例。
+
 ## 六、推送与归档
 
 19. 音乐配置里的 minor_span 必须给**两个**镜头（只给一个，score_piano 会报 IndexError）。
@@ -80,3 +82,23 @@ tools/tts.py full 合成完会自动转写核对，报三类差异：英文词�
 22. 资料空间：space_upload 用 local_paths 一次传多个文件到同一个 to_folder，单文件上限看 space_quota 的 max_file_bytes。
 23. GitHub 归档按 workflow-vault 的 docs/daily-distill.md 走：脱敏检查 → 精确 git add → 检查 diff --cached → 中文提交信息 → push main。
     成片、字体、二进制素材不入库，只提交源码和文档。
+24. lark-cli 只收**当前工作目录下的相对路径**，绝对路径和 `..` 会被拒。
+    推片要先 `cd` 到工程目录，再给 `out/xxx.mp4`、`out/xxx_cover.jpg`。
+
+## 七、并发安全（2026-12-08 踩过）
+
+同一台机器上同时跑两期概念片（两个定时任务撞在一起），会互相把成片写坏。两种伤法：
+
+- `new-concept.py` 开头的 `shutil.rmtree(out)`：一个实例重建工程时，把另一个实例正在写的
+  目录整个删掉，那一期的成片和分段全丢。
+- `pkill -f "tools/render.py"`：按名字杀进程，会把**别人**的渲染也杀掉。
+  被杀到一半的 ffmpeg 会写出**两个 moov box** 的坏 mp4——视频解不开、音频只剩开头几秒，
+  但体检可能只报一条「重影」，看不出是文件坏了。
+
+做法：
+
+- `batch.sh` 和 `run-episode.sh` 都用 `<workspace>/.render.lock` 目录抢锁（mkdir 是原子的）。
+  抢不到就退出，不要硬跑；确认没有渲染在跑之后 `rm -rf` 锁目录再跑。
+- 收尾渲染只按**自己启动的那个 PID** 杀（`kill_render`），不用按进程名杀。
+- 成片写完先验一遍再看体检结论：mp4 的 box 结构要只有一份 moov，`ffmpeg -v error -i x.mp4 -f null -`
+  不报错，解出来的音频字节数要接近 48000×2×2×时长。体检报「重影」时先排除文件损坏。

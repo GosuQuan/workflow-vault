@@ -48,11 +48,14 @@
 | example | 生活里的例子卡 | head / lead / items[] / icon |
 | compare | 两栏对比 | head / leftTitle / left[] / rightTitle / right[] / vs |
 | numbers | 算一笔账 | head / rows[[左, 符号, 右]] / note |
+| chart | K 线图（蜡烛图）+ 右侧标注 | head / data[{o 开盘, h 最高, l 最低, c 收盘}] / vol[] 成交量 / ma{n 均线周期} / points[{t 标注}] / caption |
 | risk | 风险提示条 | head / tag / text / sub |
 
 每个镜头都要写 say（这一镜的配音稿）。画面上出现几条 items，配音里就要有几句能对上的话。
 
 icon 可选：bag / shop / person / coin / contract / iou / ratesign / seesaw / lever。
+
+**讲价格走势的概念必须画蜡烛图。** K 线、均线、MACD、RSI、支撑压力位、成交量、趋势判断这一类，光用文字讲很干，屏幕上要有图：用 chart 类型，在 data 里给 15～25 根蜡烛的开高低收，vol 给成交量，ma 给均线周期，右侧 points 标注图上的关键位置（开盘、收盘、最高、最低、均线）。相邻蜡烛的价格区间要接得上，不能跳。
 
 ## 依赖
 
@@ -67,8 +70,24 @@ icon 可选：bag / shop / person / coin / contract / iou / ratesign / seesaw / 
 - project.json 的 chapters 顺序必须和 vo.json 的镜头顺序一致（生成器保证）。
 - timeline.mode 用 voice 时不要写 target_sec：时长由配音决定。
 - 成片、字体、素材都不入库；只留源码和文档。
+- 同一台机器上**同时只跑一期**：`batch.sh` / `run-episode.sh` 用 `<workspace>/.render.lock` 抢锁，
+  抢不到就退出。两个实例同时跑会互相删目录、互相杀渲染，成片会写坏（见 WORKFLOW.md 第七节）。
+- 成片写完先验文件再下结论：mp4 只能有一份 moov，音频字节数要接近 48000×2×2×时长。
 - 引擎约定和踩坑清单见 [WORKFLOW.md](WORKFLOW.md)。
 - 概念合集与队列见 [concepts/合集.md](concepts/合集.md) 和 [concepts/queue.json](concepts/queue.json)。
+
+## 脚本
+
+| 脚本 | 用途 |
+|---|---|
+| `scripts/new-concept.py` | 按 spec 生成一期工程 |
+| `scripts/batch.sh` | 批量出片（配音→时间轴→草稿→正式档→字幕），带并发锁 |
+| `scripts/run-episode.sh` | 单期出片，带并发锁 |
+| `scripts/build-concept.sh` | 一键出单期（配音到字幕） |
+| `scripts/fill-check.py` | 按时间轴填 `out/交付核对.md` 的硬约束结果 |
+| `scripts/note.py` | 生成推飞书那条文字说明（只写体检和探测里真有的事实） |
+| `scripts/publish.sh` | 填交付核对→抽封面→推飞书私聊（视频+标题+说明） |
+| `scripts/push-feishu.sh` | 只推飞书 |
 
 ## 已归档
 
@@ -76,3 +95,8 @@ icon 可选：bag / shop / person / coin / contract / iou / ratesign / seesaw / 
 |---|---|---|
 | 01 | 永续合约：没有到期日，价格凭什么不跑偏 | 2 分 14 秒 |
 | 02 | 债券与二倍杠杆 ETF：写死的利息，翻倍的收益 | 3 分 28 秒 |
+| 03 | MACD：两条均线在赛跑 | 42 秒 |
+| 04 | 技术面：只看病，不看人 | 37.5 秒 |
+| 05 | 政策面：上面想让这行往哪走 | 36 秒 |
+| 06 | 消息面：计划外的新变量 | 33 秒 |
+| 07 | 基本面：这家公司到底怎么样 | 36 秒 |
