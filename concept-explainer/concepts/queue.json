@@ -6,7 +6,8 @@
     "technical-analysis",
     "policy",
     "news",
-    "fundamentals"
+    "fundamentals",
+    "candlestick"
   ],
   "queue": [
     "macd",
