@@ -218,6 +218,8 @@
 
   // ---------------------------------------------------------------- K 线图（蜡烛图）
   // o.data = [{o 开盘, h 最高, l 最低, c 收盘}]，o.vol = [成交量]，o.ma = {n 均线周期, color}，
+  // o.mas = [{n, color}, ...] 多条均线；o.rsi = {n, color} RSI 副图（0-100，上下限带参考线）；
+  // o.pe = {eps: [...], color} 市盈率副图（股价/每股收益）；o.levels = [{v, color, label}] 支撑压力位横线；
   // o.count = 只画前几根（让蜡烛一根根长出来），o.min / o.max = 纵轴范围
   const KCW = 1000, KCH = 660;
   PROP.kchart = function (ctx, t, o) {
@@ -227,7 +229,11 @@
     const data = all.slice(0, n);
     const up = o.up || COL.up, down = o.down || COL.down;
     const vol = o.vol ? o.vol.slice(0, n) : null;
-    const volH = vol ? KCH * 0.2 : 0, priceH = KCH - volH;
+    // 纵向分层：价格区在上，副图（成交量/RSI/市盈率）在下，互不重叠
+    const hasInd = !!(o.rsi && o.rsi.n > 1) || !!(o.pe && o.pe.eps && o.pe.eps.length);
+    const volH = vol ? (hasInd ? KCH * 0.14 : KCH * 0.2) : 0;
+    const indH = hasInd ? KCH * 0.24 : 0;
+    const priceH = KCH - volH - indH;
     let lo = o.min, hi = o.max;
     if (lo === undefined || hi === undefined) {
       lo = Infinity; hi = -Infinity;
@@ -249,8 +255,11 @@
       ctx.strokeRect(x - bw / 2, y1, bw, Math.max(3, y2 - y1));
       ctx.restore();
     });
-    if (o.ma && o.ma.n > 1) {
-      const k = o.ma.n, col = o.ma.color || COL.money, pts = [];
+    // 多条均线：o.mas 优先，没有就用 o.ma
+    const mas = (o.mas && o.mas.length) ? o.mas : (o.ma && o.ma.n > 1 ? [o.ma] : []);
+    for (const m of mas) {
+      const k = m.n, col = m.color || COL.money, pts = [];
+      if (!(k > 1)) continue;
       for (let i = k - 1; i < n; i++) {
         let s = 0; for (let j = i - k + 1; j <= i; j++) s += data[j].c;
         pts.push([X(i), Y(s / k)]);
@@ -258,17 +267,65 @@
       for (let i = 0; i < pts.length - 1; i++) seg(ctx, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], col, 4);
       for (const p of pts) dot(ctx, p[0], p[1], 5, col);
     }
+    // 支撑压力位：画横线，标出价格
+    for (const L of (o.levels || [])) {
+      if (L.v < lo || L.v > hi) continue;
+      const y = Y(L.v);
+      ctx.save(); ctx.globalAlpha *= 0.9; ctx.setLineDash([14, 10]);
+      seg(ctx, 46, y, KCW - 46, y, L.color || COL.money, 3);
+      ctx.restore();
+      // 价位文字放在镜头右侧的标注栏里（points），不在图里画字
+    }
+    // 成交量柱：最底下一条
     if (vol) {
       let vmax = 0; for (const v of vol) if (v > vmax) vmax = v; vmax = vmax || 1;
-      const base = KCH - 10;
+      const base = KCH - 8;
       for (let i = 0; i < n; i++) {
-        const h = vol[i] / vmax * (volH - 30);
+        const h = vol[i] / vmax * (volH - 26);
         const x = X(i);
         ctx.save(); ctx.globalAlpha *= 0.4;
         ctx.fillStyle = data[i].c >= data[i].o ? up : down;
         ctx.fillRect(x - bw / 2, base - h, bw, h); ctx.restore();
       }
       seg(ctx, 46, base, KCW - 46, base, COL.rule, 2);
+    }
+    // RSI 副图：画在价格区和成交量之间的那一条，0-100，70/30 两条参考线
+    if (o.rsi && o.rsi.n > 1) {
+      const k = o.rsi.n, col = o.rsi.color || COL.acc;
+      const top = priceH + 6, bot = priceH + indH - 6;
+      const RY = v => bot - (v / 100) * (bot - top);
+      for (const g of [30, 70]) {
+        ctx.save(); ctx.globalAlpha *= 0.8; ctx.setLineDash([10, 8]);
+        seg(ctx, 46, RY(g), KCW - 46, RY(g), COL.dim, 2);
+        ctx.restore();
+      }
+      const pts = [];
+      for (let i = k; i < n; i++) {
+        let g = 0, l = 0;
+        for (let j = i - k + 1; j <= i; j++) { const dd = data[j].c - data[j - 1].c; if (dd >= 0) g += dd; else l -= dd; }
+        const ag = g / k, al = l / k;
+        pts.push([X(i), RY(al === 0 ? 100 : 100 - 100 / (1 + ag / al))]);
+      }
+      for (let i = 0; i < pts.length - 1; i++) seg(ctx, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], col, 4);
+      for (const p of pts) dot(ctx, p[0], p[1], 5, col);
+    }
+    // 市盈率副图：市盈率 = 股价 / 每股收益，画在价格区下方
+    if (o.pe && o.pe.eps && o.pe.eps.length) {
+      const eps = o.pe.eps, col = o.pe.color || COL.money;
+      const top = priceH + 6, bot = priceH + indH - 6;
+      const pv = [];
+      let pmin = Infinity, pmax = -Infinity;
+      for (let i = 0; i < n; i++) {
+        const e = eps[i];
+        if (!e) continue;
+        const v = data[i].c / e;
+        pv.push([X(i), v]);
+        if (v < pmin) pmin = v; if (v > pmax) pmax = v;
+      }
+      const pad = (pmax - pmin) * 0.12 || 1; pmin -= pad; pmax += pad;
+      const PY = v => bot - (v - pmin) / (pmax - pmin) * (bot - top);
+      for (let i = 0; i < pv.length - 1; i++) seg(ctx, pv[i][0], PY(pv[i][1]), pv[i + 1][0], PY(pv[i + 1][1]), col, 4);
+      for (const p of pv) dot(ctx, p[0], PY(p[1]), 5, col);
     }
   };
   PROP.kchart.size = [KCW, KCH];

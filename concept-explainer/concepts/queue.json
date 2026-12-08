@@ -7,7 +7,12 @@
     "policy",
     "news",
     "fundamentals",
-    "candlestick"
+    "candlestick",
+    "volume",
+    "moving-average",
+    "rsi",
+    "support-resistance",
+    "pe-ratio"
   ],
   "queue": [
     "macd",

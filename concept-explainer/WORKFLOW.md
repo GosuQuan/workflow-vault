@@ -71,6 +71,10 @@ tools/tts.py full 合成完会自动转写核对，报三类差异：英文词�
 **没有**整片播放、**没有**用耳朵听。
 
 24. **讲价格走势的概念，画面上要有蜡烛图。** K 线、均线、MACD、RSI、支撑压力位、成交量、趋势判断这一类，用 chart 类型 + PROP.kchart（数据驱动：一根蜡烛 = 开高低收四价），不要只让文字讲。data 里的价格区间要接得上，vol 给成交量，ma 给均线周期，右侧 points 标注关键位置。`concepts/specs/candlestick.json` 是现成的范例。
+    chart 还能叠：`mas` 多条均线、`rsi` RSI 副图（自带 70/30 参考线）、`pe` 市盈率副图（传 eps 序列）、`levels` 支撑压力位虚线。副图和成交量各占一条带，不互相压。
+25. **图上的数要和讲稿对得上，别手写。** 用 `scripts/candles.py`（`make_candles` 生成蜡烛、`simple_rsi` 算 RSI）和 `scripts/gen-round.py`（算均线、量比、市盈率，并检查标注跟短句对不对得上）把数算出来。
+    `check_spec` 会查：蜡烛 15～25 根、四价关系（最高 ≥ 开收盘、最低 ≤ 开收盘）、成交量条数和蜡烛一样多、相邻蜡烛接得上、points 不超过 4 条。
+    标注和短句的对应关系：chart 的第 i 条标注在第 i+1 句出现，字幕在第 len(points)+1 句；numbers 的第 i 行在第 i 句、脚注在第 len(rows)+1 句；example 的第 i 条在第 i+1 句。
 
 ## 六、推送与归档
 

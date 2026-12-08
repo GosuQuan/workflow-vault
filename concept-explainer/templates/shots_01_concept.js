@@ -114,7 +114,7 @@
       const a = clamp(prog(t, T(id, 0) - 0.5, 0.5));
       const cnt = Math.max(1, Math.ceil(all.length * clamp(prog(t, T(id, 0) - 0.35, 1.3))));
       panel(ctx, CH, COL.ink, a);
-      prop(ctx, 'kchart', inset(CH, [20 * U, 24 * U, 20 * U, 24 * U]), { align: 'center', alpha: a, data: all, count: cnt, vol: d.vol, ma: d.ma, up: d.up, down: d.down });
+      prop(ctx, 'kchart', inset(CH, [20 * U, 24 * U, 20 * U, 24 * U]), { align: 'center', alpha: a, data: all, count: cnt, vol: d.vol, ma: d.ma, mas: d.mas, rsi: d.rsi, pe: d.pe, levels: d.levels, up: d.up, down: d.down });
       const pts = d.points || [];
       pts.forEach((p, i) => {
         const at = T(id, i + 1);

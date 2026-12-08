@@ -48,7 +48,7 @@
 | example | 生活里的例子卡 | head / lead / items[] / icon |
 | compare | 两栏对比 | head / leftTitle / left[] / rightTitle / right[] / vs |
 | numbers | 算一笔账 | head / rows[[左, 符号, 右]] / note |
-| chart | K 线图（蜡烛图）+ 右侧标注 | head / data[{o 开盘, h 最高, l 最低, c 收盘}] / vol[] 成交量 / ma{n 均线周期} / points[{t 标注}] / caption |
+| chart | K 线图（蜡烛图）+ 右侧标注 | head / data[{o 开盘, h 最高, l 最低, c 收盘}] / vol[] 成交量 / ma{n 均线周期} / mas[{n, color}] 多条均线 / rsi{n, color} RSI 副图 / pe{eps[], color} 市盈率副图 / levels[{v, color}] 支撑压力位横线 / points[{t 标注, color}] / caption |
 | risk | 风险提示条 | head / tag / text / sub |
 
 每个镜头都要写 say（这一镜的配音稿）。画面上出现几条 items，配音里就要有几句能对上的话。
@@ -56,6 +56,10 @@
 icon 可选：bag / shop / person / coin / contract / iou / ratesign / seesaw / lever。
 
 **讲价格走势的概念必须画蜡烛图。** K 线、均线、MACD、RSI、支撑压力位、成交量、趋势判断这一类，光用文字讲很干，屏幕上要有图：用 chart 类型，在 data 里给 15～25 根蜡烛的开高低收，vol 给成交量，ma 给均线周期，右侧 points 标注图上的关键位置（开盘、收盘、最高、最低、均线）。相邻蜡烛的价格区间要接得上，不能跳。
+
+chart 还能叠更多东西：`mas` 画多条均线（均线概念用 `{n:5}` 金线 + `{n:10}` 蓝线讲金叉）；`rsi` 在价格区下面加一条 0–100 的 RSI 副图（自带 70/30 参考线）；`pe` 加一条市盈率副图（`eps` 传每股利润序列）；`levels` 在图上画支撑压力位虚线。副图和成交量条各占一条带，不会互相压。
+
+**图上的数字要和讲稿对得上。** 写 spec 时用 `scripts/candles.py`（`make_candles` 生成蜡烛、`simple_rsi` 算 RSI）和 `scripts/gen-round.py`（算均线、量比、市盈率并检查标注和短句对不对得上）把数算出来，别手写。`check_spec` 会查：蜡烛 15～25 根、四价关系、成交量条数和蜡烛一样多、相邻蜡烛接得上、points 不超过 4 条。
 
 ## 依赖
 
@@ -100,3 +104,9 @@ icon 可选：bag / shop / person / coin / contract / iou / ratesign / seesaw / 
 | 05 | 政策面：上面想让这行往哪走 | 36 秒 |
 | 06 | 消息面：计划外的新变量 | 33 秒 |
 | 07 | 基本面：这家公司到底怎么样 | 36 秒 |
+| 08 | K 线：把一天的价格压成一根蜡烛 | 45 秒 |
+| 09 | 成交量：今天换了多少手 | 48 秒 |
+| 10 | 均线：给价格算个平均 | 51 秒 |
+| 11 | RSI：多空两边谁更有劲 | 55.5 秒 |
+| 12 | 支撑压力位：价格翻不过去的地方 | 57 秒 |
+| 13 | 市盈率：股价是利润的几倍 | 54 秒 |

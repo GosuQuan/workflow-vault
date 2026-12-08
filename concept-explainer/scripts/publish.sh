@@ -4,7 +4,8 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WS="$(cd "$HERE/.." && pwd)"
-USER_ID="${FEISHU_USER_ID:-ou_700cd3e5cf2ff51ee6f84c71194b5cf9}"
+# 收件人 open_id 从环境变量传进来，不写死在仓库里
+USER_ID="${FEISHU_USER_ID:?请设置 FEISHU_USER_ID 为收件人的 open_id}"
 FF="$("$HERE/venv_shared/bin/python" -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")"
 for name in "$@"; do
   d="$WS/$name"
