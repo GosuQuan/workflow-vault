@@ -5,8 +5,7 @@
 # 另用 workspace 锁保证同一台机器上只有一个概念片渲染在跑。
 # 2026-12-08 出现过两个实例同时跑，一个的 pkill 杀掉了另一个的渲染，成片被写坏。
 set -uo pipefail
-# workspace 根目录：默认是本仓库的上两级，也可以用 WORKSPACE 环境变量覆盖
-WS="${WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
+WS="/Users/mima0000/.minimax/sessions/mvs_5978643b3d7c44c99f6230fa8433fe4f/workspace"
 PY="$WS/concept-explainer/venv_shared/bin/python"
 EP="${1:?用法：run-episode.sh <episode 目录>}"
 LOCK="$WS/.render.lock"

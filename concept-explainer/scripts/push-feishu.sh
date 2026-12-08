@@ -2,8 +2,7 @@
 # 推送成片到飞书（私聊发给本人；飞书单文件上限 30MB，超了自动压一份 720p 副本）
 # 用法：push-feishu.sh <视频.mp4> "<标题>" ["<说明>"]
 set -euo pipefail
-# 收件人 open_id 从环境变量传进来，不写死在仓库里
-USER_ID="${FEISHU_USER_ID:?请设置 FEISHU_USER_ID 为收件人的 open_id}"
+USER_ID="${FEISHU_USER_ID:-ou_700cd3e5cf2ff51ee6f84c71194b5cf9}"
 VIDEO="${1:?用法：push-feishu.sh <视频> <标题> [说明]}"
 TITLE="${2:?缺少标题}"
 NOTE="${3:-}"

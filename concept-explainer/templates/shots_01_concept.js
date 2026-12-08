@@ -1,7 +1,7 @@
 /* =========================================================
    shots_01_concept.js —— 概念讲解片通用镜头（数据驱动）
    window.CONCEPT = { id, title, output, shots: [{type, head, say, items, ...}] }
-   镜头类型：title / example / compare / numbers / risk
+   镜头类型：title / example / compare / numbers / chart（K 线图）/ risk
    画面文字跟随 window.CONCEPT；时机跟随该镜头配音的短句
    ========================================================= */
 'use strict';
@@ -9,8 +9,9 @@
   const C = window.CONCEPT || { shots: [] };
   const N = id => ((window.TL.scenes[id] || {}).phrases || []).length || 1;
   const T = (id, i) => ph(id, Math.min(i, N(id) - 1));
-  const ICON = { bag: 'bag', shop: 'shop', person: 'person', coin: 'coin', contract: 'contract', iou: 'iou', ratesign: 'ratesign', lever: 'lever', seesaw: 'seesaw' };
+  const ICON = { bag: 'bag', shop: 'shop', person: 'person', coin: 'coin', contract: 'contract', iou: 'iou', ratesign: 'ratesign', lever: 'lever', seesaw: 'seesaw', chart: 'chart' };
   const ICONS = ['bag', 'shop', 'person', 'coin', 'iou', 'ratesign', 'seesaw', 'lever'];
+  const MINI_CANDLES = [{ o: 100, h: 103, l: 99, c: 101.5 }, { o: 101.5, h: 104, l: 100, c: 100.5 }, { o: 100.5, h: 106, l: 100, c: 105 }, { o: 105, h: 107, l: 104, c: 104.5 }, { o: 104.5, h: 110, l: 104, c: 109 }, { o: 109, h: 112, l: 108, c: 108.5 }];
 
   function head(ctx, t, box, d, id) {
     textBlock(ctx, d.head, box, { role: 'title', valign: 'middle', t, at: T(id, 0) - 0.5, style: 'fade' });
@@ -30,6 +31,7 @@
     else if (n === 'iou') prop(ctx, 'iou', box, { align: 'center', alpha: a });
     else if (n === 'ratesign') prop(ctx, 'ratesign', box, { align: 'center', rate: '3%', alpha: a });
     else if (n === 'seesaw') prop(ctx, 'seesaw', box, { align: 'center', alpha: a, L: [1, 1], R: [1, 1] });
+    else if (n === 'chart') prop(ctx, 'kchart', box, { align: 'center', alpha: a, data: MINI_CANDLES, ma: { n: 3, color: COL.money } });
     else prop(ctx, 'lever', box, { align: 'center', alpha: a, depA: 1, flour: 1 });
   }
 
@@ -102,6 +104,26 @@
         textBlock(ctx, r[2], c3, { role: 'body', align: 'right', valign: 'middle', color: r[3] || COL.up, alpha: a, sizeText: r[0] });
       });
       if (d.note) textBlock(ctx, d.note, inset(FOOT, [0, 40 * U, 0, 40 * U]), { role: 'body', align: 'center', valign: 'middle', color: COL.ink2, t, at: T(id, rows.length), style: 'fade' });
+    },
+    // ---------------------------------------------------------------- K 线图（蜡烛图）
+    chart(ctx, t, S, d, id) {
+      const [HEAD, BODY, FOOT] = split(safeBox(), 'col', [0.85, 3.2, 0.85], 26 * U);
+      head(ctx, t, HEAD, d, id);
+      const [CH, AN] = split(BODY, 'row', [1.5, 0.9], 40 * U);
+      const all = d.data || [];
+      const a = clamp(prog(t, T(id, 0) - 0.5, 0.5));
+      const cnt = Math.max(1, Math.ceil(all.length * clamp(prog(t, T(id, 0) - 0.35, 1.3))));
+      panel(ctx, CH, COL.ink, a);
+      prop(ctx, 'kchart', inset(CH, [20 * U, 24 * U, 20 * U, 24 * U]), { align: 'center', alpha: a, data: all, count: cnt, vol: d.vol, ma: d.ma, up: d.up, down: d.down });
+      const pts = d.points || [];
+      pts.forEach((p, i) => {
+        const at = T(id, i + 1);
+        const aa = clamp(prog(t, at, 0.5));
+        const y = AN.y + 24 * U + i * 94 * U;
+        CM.dot(ctx, AN.x + 28 * U, y + 32 * U, 12 * U, p.color || COL.acc, aa);
+        textBlock(ctx, p.t, { x: AN.x + 56 * U, y: y, w: AN.w - 76 * U, h: 64 * U }, { role: 'body', valign: 'middle', color: COL.ink, alpha: aa, sizeText: p.t });
+      });
+      if (d.caption) textBlock(ctx, d.caption, inset(FOOT, [0, 40 * U, 0, 40 * U]), { role: 'body', align: 'center', valign: 'middle', color: COL.ink2, t, at: T(id, pts.length + 1), style: 'fade' });
     },
     // ---------------------------------------------------------------- 风险提示
     risk(ctx, t, S, d, id) {

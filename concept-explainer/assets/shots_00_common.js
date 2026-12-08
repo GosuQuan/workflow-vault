@@ -216,9 +216,66 @@
     if (label) textBlock(ctx, label, { x: x - 240 * U, y: (y0 + y1) / 2 - 34 * U, w: 216 * U, h: 68 * U }, { role: 'label', align: 'right', valign: 'middle', color: col, alpha: clamp(p * 2 - 0.6) });
   }
 
+  // ---------------------------------------------------------------- K 线图（蜡烛图）
+  // o.data = [{o 开盘, h 最高, l 最低, c 收盘}]，o.vol = [成交量]，o.ma = {n 均线周期, color}，
+  // o.count = 只画前几根（让蜡烛一根根长出来），o.min / o.max = 纵轴范围
+  const KCW = 1000, KCH = 660;
+  PROP.kchart = function (ctx, t, o) {
+    const all = o.data || [];
+    const n = Math.max(0, Math.min(all.length, o.count || all.length));
+    if (!n) return;
+    const data = all.slice(0, n);
+    const up = o.up || COL.up, down = o.down || COL.down;
+    const vol = o.vol ? o.vol.slice(0, n) : null;
+    const volH = vol ? KCH * 0.2 : 0, priceH = KCH - volH;
+    let lo = o.min, hi = o.max;
+    if (lo === undefined || hi === undefined) {
+      lo = Infinity; hi = -Infinity;
+      for (const d of data) { if (d.l < lo) lo = d.l; if (d.h > hi) hi = d.h; }
+      const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    }
+    const X = i => 46 + (i + 0.5) * (KCW - 92) / n;
+    const Y = v => priceH - 14 - (v - lo) / (hi - lo) * (priceH - 34);
+    const bw = Math.max(5, (KCW - 92) / n * 0.56);
+    for (let g = 0; g <= 4; g++) { const y = 12 + (priceH - 34) * g / 4; seg(ctx, 46, y, KCW - 46, y, COL.rule, 2); }
+    data.forEach((d, i) => {
+      const x = X(i), rise = d.c >= d.o, col = rise ? up : down;
+      seg(ctx, x, Y(d.h), x, Y(d.l), col, 3);
+      const y1 = Y(Math.max(d.o, d.c)), y2 = Y(Math.min(d.o, d.c));
+      ctx.save();
+      ctx.fillStyle = rise ? mixHex(col, COL.bg, 0.62) : col;
+      ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+      ctx.fillRect(x - bw / 2, y1, bw, Math.max(3, y2 - y1));
+      ctx.strokeRect(x - bw / 2, y1, bw, Math.max(3, y2 - y1));
+      ctx.restore();
+    });
+    if (o.ma && o.ma.n > 1) {
+      const k = o.ma.n, col = o.ma.color || COL.money, pts = [];
+      for (let i = k - 1; i < n; i++) {
+        let s = 0; for (let j = i - k + 1; j <= i; j++) s += data[j].c;
+        pts.push([X(i), Y(s / k)]);
+      }
+      for (let i = 0; i < pts.length - 1; i++) seg(ctx, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], col, 4);
+      for (const p of pts) dot(ctx, p[0], p[1], 5, col);
+    }
+    if (vol) {
+      let vmax = 0; for (const v of vol) if (v > vmax) vmax = v; vmax = vmax || 1;
+      const base = KCH - 10;
+      for (let i = 0; i < n; i++) {
+        const h = vol[i] / vmax * (volH - 30);
+        const x = X(i);
+        ctx.save(); ctx.globalAlpha *= 0.4;
+        ctx.fillStyle = data[i].c >= data[i].o ? up : down;
+        ctx.fillRect(x - bw / 2, base - h, bw, h); ctx.restore();
+      }
+      seg(ctx, 46, base, KCW - 46, base, COL.rule, 2);
+    }
+  };
+  PROP.kchart.size = [KCW, KCH];
+
   // 镜头原地放大 p 这一点：放大后 p 仍在画面原来的位置（cam 默认把 (cx,cy) 放到画面正中）
   const stay = (p, z) => [p[0] - (p[0] - W / 2) / z, p[1] - (p[1] - H / 2) / z, z];
 
-  window.CM = { dot, seg, to, stay, flourBag, depositBag, person, shop, coin, priceChart, chartLabels, premiumMark, seesawEnds, leverEnds,
+  window.CM = { dot, seg, to, stay, flourBag, depositBag, person, shop, coin, priceChart, chartLabels, premiumMark, seesawEnds, leverEnds, kchart: PROP.kchart,
                 CONTRACT: { W: CW, H: CH, DATE_Y, ROW_Y0, ROW_H }, SEESAW: { SX, SY, SG }, LEVER: { LX, LY, LG } };
 })();
