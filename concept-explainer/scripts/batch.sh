@@ -38,6 +38,14 @@ kill_render() {
   return 0
 }
 
+# 同一台机器上只允许一个渲染在跑：定时任务和手动跑共用这把锁
+LOCK="$WS/.render.lock"
+if ! mkdir "$LOCK" 2>/dev/null; then
+  echo "已有渲染在跑（锁 $LOCK），本次退出。确认没有渲染在跑之后：rm -rf $LOCK"
+  exit 2
+fi
+trap 'rm -rf "$LOCK" 2>/dev/null' EXIT
+
 for spec in "$@"; do
   id="$(basename "$spec" .json)"
   out="$WS/ep_$id"
