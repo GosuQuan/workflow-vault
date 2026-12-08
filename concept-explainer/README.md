@@ -92,6 +92,13 @@ chart 还能叠更多东西：`mas` 画多条均线（均线概念用 `{n:5}` �
 | `scripts/note.py` | 生成推飞书那条文字说明（只写体检和探测里真有的事实） |
 | `scripts/publish.sh` | 填交付核对→抽封面→推飞书私聊（视频+标题+说明） |
 | `scripts/push-feishu.sh` | 只推飞书 |
+| `scripts/push-space.py` | 生成资料空间上传清单 |
+| `scripts/candles.py` | `make_candles` 生成蜡烛（支持 `opens` 指定开盘价、`high_low` 指定影线）、`simple_rsi`、`check_spec` 校验 spec |
+| `scripts/align.py` | 镜头标注/数字行与配音短句序号的对齐检查 |
+| `scripts/gen-round.py` / `scripts/gen-round2.py` | 一轮概念数据的统一检查与写盘 |
+| `scripts/round2.py` | 第 14–18 期（换手率/做空/IPO/分红/涨跌停）的数据与讲稿 |
+| `scripts/tts-batch.sh` | 一轮所有概念批量配音+时间轴，概念 id 走参数 |
+| `scripts/render-round.sh` | 一轮所有概念串行渲染（内部用 run-episode.sh 抢锁） |
 
 ## 已归档
 
@@ -110,3 +117,8 @@ chart 还能叠更多东西：`mas` 画多条均线（均线概念用 `{n:5}` �
 | 11 | RSI：多空两边谁更有劲 | 55.5 秒 |
 | 12 | 支撑压力位：价格翻不过去的地方 | 57 秒 |
 | 13 | 市盈率：股价是利润的几倍 | 54 秒 |
+| 14 | 换手率：一锅包子一天换了三遍人 | 60 秒 |
+| 15 | 融券做空：先借来卖，跌了再买回 | 55.5 秒 |
+| 16 | IPO：把公司切小块卖给公众 | 55.5 秒 |
+| 17 | 分红除权：分掉一斤，每份就变小 | 58.5 秒 |
+| 18 | 涨跌停：一天最多能涨多少 | 54 秒 |

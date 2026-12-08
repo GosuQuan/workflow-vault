@@ -12,7 +12,12 @@
     "moving-average",
     "rsi",
     "support-resistance",
-    "pe-ratio"
+    "pe-ratio",
+    "turnover-rate",
+    "short-selling",
+    "ipo",
+    "dividend",
+    "price-limit"
   ],
   "queue": [
     "macd",
@@ -26,11 +31,6 @@
     "rsi",
     "support-resistance",
     "pe-ratio",
-    "turnover-rate",
-    "short-selling",
-    "ipo",
-    "dividend",
-    "price-limit",
     "lockup-expiry",
     "northbound",
     "dollar-cost-averaging",
