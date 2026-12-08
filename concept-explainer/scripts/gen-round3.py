@@ -10,6 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from align import align
+from icon_text import for_spec
 from candles import check_spec, write_spec
 import round3
 
@@ -18,7 +19,7 @@ OUT = HERE.parent / "concepts" / "specs"
 
 def main():
     allok = True
-    for spec in round3.build():
+    for spec in map(for_spec, round3.build()):
         print("=== %s：%s" % (spec["id"], spec["title"]))
         if not check_spec(spec):
             allok = False

@@ -95,6 +95,7 @@ chart 还能叠更多东西：`mas` 画多条均线（均线概念用 `{n:5}` �
 | `scripts/push-space.py` | 生成资料空间上传清单 |
 | `scripts/candles.py` | `make_candles` 生成蜡烛（支持 `opens` 指定开盘价、`high_low` 指定影线）、`simple_rsi`、`check_spec` 校验 spec |
 | `scripts/align.py` | 镜头标注/数字行与配音短句序号的对齐检查（含 compare 双栏取句顺序） |
+| `scripts/icon_text.py` | 每个概念在画面道具上写什么字（招牌、袋子、合同抬头），避免每期都是「包子铺」「面粉」 |
 | `scripts/gen-round.py` / `scripts/gen-round2.py` | 一轮概念数据的统一检查与写盘 |
 | `scripts/round2.py` | 第 14–18 期（换手率/做空/IPO/分红/涨跌停）的数据与讲稿 |
 | `scripts/round3.py` / `scripts/gen-round3.py` | 第 19–23 期（解禁/北向/定投/ETF/财报）的数据与讲稿 |

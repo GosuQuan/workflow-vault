@@ -10,18 +10,20 @@
   const to = f => (x, y) => [f.x + x * f.s, f.y + y * f.s];
 
   // ---------------------------------------------------------------- 面粉袋（240 × 300 的自然尺寸，s 缩放，中心在 x,y）
-  function flourBag(ctx, x, y, s, a = 1, fs = 40) {                       // fs：圆标里的字号，小袋子里放大才读得清
+  function flourBag(ctx, x, y, s, a = 1, fs = 40, label = '面粉') {  // fs：圆标里的字号，小袋子里放大才读得清
     if (a <= 0) return;
+    const n = String(label).length;
+    if (n > 2) fs = Math.min(fs, 108 / n);              // 字多了就缩，免得挤出圆圈
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha *= a;
     ctx.fillStyle = COL.card; ctx.strokeStyle = COL.ink; ctx.lineWidth = 5; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(-62, -136); ctx.lineTo(62, -136); ctx.lineTo(80, -88); ctx.lineTo(-80, -88); ctx.closePath(); ctx.fill(); ctx.stroke();
     rrect(ctx, -102, -98, 204, 240, 30); ctx.fill(); ctx.stroke();
     ctx.fillStyle = mixHex(COL.money, COL.bg, 0.62); ctx.beginPath(); ctx.arc(0, 26, fs * 1.55, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = COL.ink; ctx.lineWidth = 4; ctx.stroke();
-    txt(ctx, '面粉', 0, 26 + fs * 0.35, { font: F.d(fs, 700), align: 'center' });
+    txt(ctx, label, 0, 26 + fs * 0.35, { font: F.d(fs, 700), align: 'center' });
     ctx.restore();
   }
-  PROP.bag = function (ctx, t, o) { flourBag(ctx, 120, 150, 1, o.alpha ?? 1); };
+  PROP.bag = function (ctx, t, o) { flourBag(ctx, 120, 150, 1, o.alpha ?? 1, 40, o.label || '面粉'); };
   PROP.bag.size = [240, 300];
 
   // ---------------------------------------------------------------- 押金袋（240 × 300）：level 0..1 是里面还剩多少钱
@@ -55,8 +57,10 @@
   PROP.person.size = [90, 170];
 
   // ---------------------------------------------------------------- 包子铺（420 × 360，中心在 x,y，s 缩放；o.sign 招牌亮起 0..1）
-  function shop(ctx, x, y, s, a = 1, sign = 1) {
+  function shop(ctx, x, y, s, a = 1, sign = 1, label = '包子铺') {
     if (a <= 0) return;
+    const n = String(label).length;
+    const fs = n > 3 ? Math.min(42, 236 / n) : 42;       // 招牌字多了就缩，别顶出招��
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha *= a;
     ctx.lineJoin = 'round'; ctx.strokeStyle = COL.ink; ctx.lineWidth = 5;
     ctx.fillStyle = COL.card; rrect(ctx, -190, -90, 380, 250, 10); ctx.fill(); ctx.stroke();
@@ -64,7 +68,7 @@
     ctx.beginPath(); ctx.moveTo(-210, -172); ctx.lineTo(210, -172); ctx.lineTo(232, -84); ctx.lineTo(-232, -84); ctx.closePath(); ctx.fill(); ctx.stroke();
     for (let i = 1; i < 6; i++) { const x0 = -210 + i * 70; seg(ctx, x0, -172, x0 + 11, -84, COL.card, 5, 0.85); }
     ctx.fillStyle = mixHex(COL.money, COL.bg, lerp(0.75, 0.35, clamp(sign))); rrect(ctx, -126, -162, 252, 66, 8); ctx.fill(); ctx.stroke();
-    txt(ctx, '包子铺', 0, -116, { font: F.d(42, 700), align: 'center' });
+    txt(ctx, label, 0, -116, { font: F.d(fs, 700), align: 'center' });
     ctx.fillStyle = mixHex(COL.ink, COL.bg, 0.82); rrect(ctx, -58, 18, 116, 142, 6); ctx.fill(); ctx.stroke();
     ctx.fillStyle = mixHex(COL.down, COL.bg, 0.72);
     rrect(ctx, -166, 18, 82, 82, 6); ctx.fill(); ctx.stroke();
@@ -72,8 +76,9 @@
     ctx.restore();
   }
 
-  // 包子铺登记成物件：概念片要能把它当图标摆
-  PROP.shop = function (ctx, t, o) { shop(ctx, 0, 0, 1, o.alpha ?? 1, o.sign ?? 1); };
+  // 店铺登记成物件：概念片要能把它当图标摆。
+  // 原点用左上角（和其它道具一致）：原来以中心为原点，fit() 缩放后整张图会向左上溢出，压住卡片。
+  PROP.shop = function (ctx, t, o) { shop(ctx, 232, 172, 1, o.alpha ?? 1, o.sign ?? 1, o.label || '包子铺'); };
   PROP.shop.size = [464, 344];
 
   // ---------------------------------------------------------------- 硬币
@@ -89,6 +94,8 @@
   // ---------------------------------------------------------------- 合同卡片（620 × 800）
   const CW = 620, CH = 800, ROW_Y0 = 200, ROW_H = 78;
   const ROWS = [['买方', '老王的包子铺'], ['卖方', '面粉厂'], ['数量', '100 袋'], ['单价', '100 元 / 袋']];
+  // 概念片可以换掉合同上的字：o.title 标题、o.data 四行内容、o.dateText 到期日、o.stampText 印章。
+  const CONTRACT_DEFAULT = { title: '面粉买卖合同', data: ROWS, dateText: '3 个月后' };
   const DATE_Y = ROW_Y0 + 4 * ROW_H;                    // 到期日那一行的基线
   PROP.contract = function (ctx, t, o) {
     const rows = o.rows ?? 5, dateA = o.date ?? 1, hl = o.hl ?? 0, strike = o.strike ?? 0, stamp = o.stamp ?? 0;
@@ -97,17 +104,18 @@
     ctx.save(); ctx.globalAlpha *= (o.alpha ?? 1);
     ctx.fillStyle = COL.card; rrect(ctx, 8, 8, CW - 16, CH - 16, 22); ctx.fill();
     ctx.strokeStyle = COL.ink; ctx.lineWidth = 5; ctx.stroke();
-    txt(ctx, '面粉买卖合同', CW / 2, 96, { font: F.d(48, 700), align: 'center' });
+    txt(ctx, o.title || CONTRACT_DEFAULT.title, CW / 2, 96, { font: F.d(48, 700), align: 'center' });
     seg(ctx, 52, 128, CW - 52, 128, COL.rule, 3);
     for (let i = 0; i < 4; i++) {
       const k = clamp(rows - i) * (rowA[i] ?? 1); if (k <= 0) continue;
-      txt(ctx, ROWS[i][0], 62, ROW_Y0 + i * ROW_H, { font: F.b(30, 500), color: COL.ink2, alpha: k });
-      txt(ctx, ROWS[i][1], 232, ROW_Y0 + i * ROW_H, { font: F.b(38, 600), alpha: k });
+      const row = (o.data || CONTRACT_DEFAULT.data)[i] || ROWS[i];
+      txt(ctx, row[0], 62, ROW_Y0 + i * ROW_H, { font: F.b(30, 500), color: COL.ink2, alpha: k });
+      txt(ctx, row[1], 232, ROW_Y0 + i * ROW_H, { font: F.b(38, 600), alpha: k });
     }
     const dk = clamp(rows - 4) * (rowA[4] ?? 1);
     if (hl > 0) { ctx.save(); ctx.globalAlpha *= hl * 0.18; ctx.fillStyle = COL.acc; rrect(ctx, 44, DATE_Y - 52, CW - 88, 74, 12); ctx.fill(); ctx.restore(); }
     txt(ctx, '到期日', 62, DATE_Y, { font: F.b(30, 500), color: COL.ink2, alpha: dk });
-    if (dateA > 0) txt(ctx, '3 个月后', 232, DATE_Y, { font: F.b(38, 600), alpha: dateA * dk });
+    if (dateA > 0) txt(ctx, o.dateText || CONTRACT_DEFAULT.dateText, 232, DATE_Y, { font: F.b(38, 600), alpha: dateA * dk });
     if (strike > 0) {
       ctx.save(); ctx.globalAlpha *= clamp(strike * 4) * (rowA[4] ?? 1); ctx.strokeStyle = COL.acc; ctx.lineWidth = 9; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(224, DATE_Y - 14); ctx.lineTo(224 + 216 * E.out3(strike), DATE_Y - 14); ctx.stroke(); ctx.restore();
