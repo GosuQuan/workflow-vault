@@ -41,8 +41,8 @@
       const [TX, IC] = split(BODY, 'row', [1.25, 0.75], 40 * U);
       const a = clamp(prog(t, T(id, 0) - 0.5, 0.7));
       const [l1, l2] = split(inset(TX, [0, 20 * U, 0, 0]), 'col', [1, 0.55], 24 * U);
-      textBlock(ctx, d.line, l1, { role: 'title', valign: 'middle', t, at: T(id, 0), sizeText: d.line, color: COL.ink });
-      textBlock(ctx, d.tag || '', l2, { role: 'label', valign: 'middle', t, at: T(id, 1), color: COL.ink2 });
+      textBlock(ctx, d.line, l1, { role: 'title', valign: 'middle', t, at: T(id, 0), sizeText: d.line, color: COL.ink, style: 'fade' });
+      textBlock(ctx, d.tag || '', l2, { role: 'label', valign: 'middle', t, at: T(id, 1), color: COL.ink2, style: 'fade' });
       icon(ctx, d.icon, inset(IC, [10 * U, 30 * U, 10 * U, 30 * U]), a);
     },
     // ---------------------------------------------------------------- 生活里的例子
@@ -71,7 +71,8 @@
       sides.forEach((sd, si) => {
         const a = clamp(prog(t, T(id, si * 2), 0.6));
         panel(ctx, sd.b, sd.c, a);
-        textBlock(ctx, sd.t || '', inset(sd.b, [30 * U, 24 * U, 30 * U, sd.b.h - 150 * U]), { role: 'title', valign: 'top', color: sd.c, alpha: a, sizeText: sd.t || '对比' });
+        const ttl = sd.t || '';
+        textBlock(ctx, ttl, inset(sd.b, [30 * U, 24 * U, 30 * U, 30 * U]), { role: ttl.length > 5 ? 'body' : 'title', valign: 'top', color: sd.c, alpha: a, sizeText: ttl });
         sd.ls.forEach((s, i) => {
           const at = T(id, si * 2 + 1 + i);
           const y = sd.b.y + sd.b.h - (sd.ls.length - i) * 86 * U - 26 * U;
@@ -114,9 +115,9 @@
       const tag = { x: b.x + 36 * U, y: b.y + 34 * U, w: 150 * U, h: 62 * U };
       ctx.save(); ctx.globalAlpha *= a;
       ctx.fillStyle = COL.acc; rrect(ctx, tag.x, tag.y, tag.w, tag.h, 12 * U); ctx.fill(); ctx.restore();
-      textBlock(ctx, d.tag || '注意', tag, { role: 'label', align: 'center', valign: 'middle', color: COL.card, alpha: a });
-      textBlock(ctx, d.text, inset(b, [40 * U, 130 * U, 40 * U, 40 * U]), { role: 'title', valign: 'middle', color: COL.ink, alpha: a, sizeText: d.text });
-      if (d.sub) textBlock(ctx, d.sub, inset(b, [40 * U, 40 * U, 60 * U, 40 * U]), { role: 'body', align: 'center', valign: 'bottom', color: COL.ink2, alpha: a });
+      textBlock(ctx, d.tag || '注意', tag, { role: 'label', align: 'center', valign: 'middle', color: COL.card, alpha: a, style: 'fade' });
+      textBlock(ctx, d.text, inset(b, [40 * U, 130 * U, 40 * U, 40 * U]), { role: 'title', valign: 'middle', color: COL.ink, alpha: a, sizeText: d.text, style: 'fade' });
+      if (d.sub) textBlock(ctx, d.sub, inset(b, [40 * U, 40 * U, 60 * U, 40 * U]), { role: 'body', align: 'center', valign: 'bottom', color: COL.ink2, alpha: a, style: 'fade' });
     }
   };
 

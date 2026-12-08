@@ -1,7 +1,12 @@
 {
   "done": [
     "perp-contract",
-    "bond-and-2x-etf"
+    "bond-and-2x-etf",
+    "macd",
+    "technical-analysis",
+    "policy",
+    "news",
+    "fundamentals"
   ],
   "queue": [
     "macd",

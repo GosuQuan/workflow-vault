@@ -28,12 +28,12 @@
       "type": "compare",
       "head": "两种消息",
       "vs": "区别",
-      "leftTitle": "政策面（事先安排）",
+      "leftTitle": "政策面",
       "left": [
         "降准降息、行业补贴",
         "能提前研究、提前布局"
       ],
-      "rightTitle": "消息面（突发）",
+      "rightTitle": "消息面",
       "right": [
         "财报、公告、传闻",
         "只能临场重新算账"

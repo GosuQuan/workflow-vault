@@ -28,12 +28,12 @@
       "type": "compare",
       "head": "两条信号",
       "vs": "信号",
-      "leftTitle": "金叉（多头）",
+      "leftTitle": "金叉",
       "left": [
         "快线在慢线上面",
         "柱子由短变长"
       ],
-      "rightTitle": "死叉（空头）",
+      "rightTitle": "死叉",
       "right": [
         "快线掉到慢线下面",
         "柱子由长变短"

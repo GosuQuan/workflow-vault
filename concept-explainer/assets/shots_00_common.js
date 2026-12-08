@@ -72,6 +72,10 @@
     ctx.restore();
   }
 
+  // 包子铺登记成物件：概念片要能把它当图标摆
+  PROP.shop = function (ctx, t, o) { shop(ctx, 0, 0, 1, o.alpha ?? 1, o.sign ?? 1); };
+  PROP.shop.size = [464, 344];
+
   // ---------------------------------------------------------------- 硬币
   function coin(ctx, x, y, r, col, a = 1) {
     if (a <= 0 || r <= 0) return;
