@@ -69,3 +69,14 @@ tools/tts.py full 合成完会自动转写核对，报三类差异：英文词�
 
 交付说明里要如实写检查方式：看的是静帧、总览图、洋葱皮、波形、响度测量和转写，
 **没有**整片播放、**没有**用耳朵听。
+
+## 六、推送与归档
+
+19. 音乐配置里的 minor_span 必须给**两个**镜头（只给一个，score_piano 会报 IndexError）。
+20. 飞书单文件上限 30MB。超过就先压一份 720p 副本（CRF 30、96k 音轨）再发，成片本体保持全画质不动。
+21. 飞书用**私聊**发给本人最省事：lark-cli im +messages-send --user-id <open_id> --as bot --video <mp4> --video-cover <jpg>。
+    bot 不在某个群里会报 Bot/User can NOT be out of the chat；用 --as user 则需要 im:message.send_as_user 授权。
+    视频消息必须带封面，先用 ffmpeg 抽一帧当封面。
+22. 资料空间：space_upload 用 local_paths 一次传多个文件到同一个 to_folder，单文件上限看 space_quota 的 max_file_bytes。
+23. GitHub 归档按 workflow-vault 的 docs/daily-distill.md 走：脱敏检查 → 精确 git add → 检查 diff --cached → 中文提交信息 → push main。
+    成片、字体、二进制素材不入库，只提交源码和文档。

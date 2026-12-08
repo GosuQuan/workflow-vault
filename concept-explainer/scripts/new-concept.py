@@ -54,7 +54,7 @@ def build(spec_path, out_dir, engine_tpl, venv):
         "transitions": {"default": "cut"},
         "post": {"grain": 0.04, "vignette": 0.22, "fadeOut": 0.4},
         "music": {"source": "synth", "style": "piano", "key": "C", "lufs": -16, "roles": roles,
-                  "minor_span": ["S%02d" % len(shots)]},
+                  "minor_span": ["S%02d" % max(1, len(shots) - 1), "S%02d" % len(shots)]},
         "background": None,
         "voice": {"provider": "mcode", "gap": 1.1, "voice_id": "Chinese (Mandarin)_Gentleman", "speed": 1.12,
                   "why": "中文讲解片默认音色；温润男声，概念类内容讲得平稳清楚"},
