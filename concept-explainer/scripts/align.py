@@ -80,8 +80,25 @@ def align(spec, verbose=True):
                 for i, it in enumerate(s.get("items") or []):
                     print("    第%d条「%s」← 第%d句「%s」" % (i + 1, it, i + 2, ps[i + 1]))
         elif t == "compare":
-            need = 3 + len(s.get("right") or [])
+            left = s.get("left") or []
+            right = s.get("right") or []
+            need = 3 + len(right)
             if len(ps) < need:
                 print("  ❌ %s：compare 只有 %d 句，要 %d 句" % (head, len(ps), need))
                 bad += 1
+            else:
+                # 引擎取句：左标题第1句，左条目第2句起，右标题第3句，右条目第4句起。
+                # 所以左栏只能有 1 条（否则会撞上右标题的时点）。
+                if len(left) > 1:
+                    print("  ❌ %s：compare 左栏只能 1 条，%d 条会和右标题抢同一句" % (head, len(left)))
+                    bad += 1
+                seq = ([s.get("leftTitle", "")] + list(left)
+                       + [s.get("rightTitle", "")] + list(right))
+                for i, want in enumerate(seq):
+                    got = ps[i]
+                    if want and want not in got:
+                        print("  ❌ %s：compare 第%d句应是「%s」，实际念的是「%s」" % (head, i + 1, want, got))
+                        bad += 1
+                    else:
+                        print("    compare第%d句「%s」← 画面「%s」" % (i + 1, got, want))
     return bad == 0

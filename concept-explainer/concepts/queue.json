@@ -17,7 +17,12 @@
     "short-selling",
     "ipo",
     "dividend",
-    "price-limit"
+    "price-limit",
+    "lockup-expiry",
+    "northbound",
+    "dollar-cost-averaging",
+    "etf",
+    "financial-statements"
   ],
   "queue": [
     "macd",
@@ -31,11 +36,6 @@
     "rsi",
     "support-resistance",
     "pe-ratio",
-    "lockup-expiry",
-    "northbound",
-    "dollar-cost-averaging",
-    "etf",
-    "financial-statements",
     "st-stock",
     "registration-system",
     "block-trade",

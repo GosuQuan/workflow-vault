@@ -54,7 +54,9 @@
       const [CARD, IC] = split(BODY, 'row', [1.35, 0.65], 40 * U);
       const a = clamp(prog(t, T(id, 0), 0.6));
       panel(ctx, CARD, COL.money, a);
-      textBlock(ctx, d.lead || '', inset(CARD, [36 * U, 34 * U, 36 * U, CARD.h - 200 * U]), { role: 'title', valign: 'top', color: COL.money, alpha: a, sizeText: d.lead || '生活里的例子' });
+      // inset 参数顺序是 [上, 右, 下, 左]：lead 放在卡片左上，底部留 200U 给 items。
+      // 原来把 CARD.h - 200*U 写到了「左」这一位，文本框被挤到卡片右缘、折行并被右侧图标压住。
+      textBlock(ctx, d.lead || '', inset(CARD, [36 * U, 34 * U, CARD.h - 200 * U, 36 * U]), { role: 'title', valign: 'top', color: COL.money, alpha: a, sizeText: d.lead || '生活里的例子' });
       const items = d.items || [];
       items.forEach((s, i) => {
         const at = T(id, i + 1);
