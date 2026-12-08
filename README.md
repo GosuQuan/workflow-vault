@@ -11,6 +11,7 @@
 | [exam-cropper/](exam-cropper/) | 把渲染好的试卷页面按坐标裁出节选图（仅个人使用，不再分发） | Pillow |
 | [deck-verifier/](deck-verifier/) | 生成后自动校验课件：页数、图片数、关键文本是否在场 | python-pptx |
 | [md-to-docx/](md-to-docx/) | 中文 Markdown → 打印友好 DOCX（A4、中文字体、表格、等宽块），一条命令 | python-docx |
+| [concept-explainer/](concept-explainer/) | 财经概念讲解片工作流：生活化例子讲解稿 → 概念数据 → MiniMax Video Lucid 渲染成片 → 体检交付核对 → 推飞书；概念合集 25 条 + 可复用的概念期模板与脚手架 | 无（需 Lucid 技能、Chrome、mcode-tools） |
 | [magpie-dashboard/](magpie-dashboard/) | 本地 LLM token 用量看板：统计代理 + SQLite + 网页，纯标准库零依赖 | 无 |
 | [skills/](skills/README.md) | 可复用 skill：课件诊断、资料包生成与配图嵌入核对、文本采集、网页分层验证、证据审核与复盘、第三方二进制校验归档、官方模板往返导出、稀疏证据下的保守估计 | 按任务选择文档或网页工具 |
 | [docs/](docs/) | 多机 Git 同步约定、每日沉淀 SOP、[最近沉淀记录](docs/distill-2026-11-16.md) | - |

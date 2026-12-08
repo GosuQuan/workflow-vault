@@ -1,0 +1,11 @@
+.venv/
+venv_shared/
+__pycache__/
+*.pyc
+out/
+frames/
+*.mp4
+*.wav
+*.mp3
+*.jpg
+*.srt
