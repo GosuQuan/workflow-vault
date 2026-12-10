@@ -13,11 +13,11 @@
 ICON_TEXT = {
     # 第 8–13 期
     "candlestick": "菜场",
-    "volume": "集市",
+    "volume": "土豆摊",
     "moving-average": "",
     "rsi": "",
     "support-resistance": "",
-    "pe-ratio": "面馆",
+    "pe-ratio": "铺子",
     # 第 14–18 期
     "turnover-rate": "餐馆",
     "short-selling": "典当行",
@@ -28,11 +28,17 @@ ICON_TEXT = {
     "lockup-expiry": "",
     "northbound": "交易所",
     "dollar-cost-averaging": "存款",
-    "etf": "超市",
+    "etf": "菜场",
     "financial-statements": "便利店",
+    # 第 24–28 期
+    "st-stock": "面馆",
+    "registration-system": "奶茶店",
+    "block-trade": "花店",
+    "stock-index-futures": "交易所",
+    "bull-bear-market": "",
     # 更早的
-    "fundamentals": "样板间",
-    "technical-analysis": "水果摊",
+    "fundamentals": "房本",
+    "technical-analysis": "土豆",
     "news": "小吃店",
     "macd": "",
     "policy": "",
