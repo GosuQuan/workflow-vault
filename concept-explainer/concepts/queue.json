@@ -22,7 +22,12 @@
     "northbound",
     "dollar-cost-averaging",
     "etf",
-    "financial-statements"
+    "financial-statements",
+    "st-stock",
+    "registration-system",
+    "block-trade",
+    "stock-index-futures",
+    "bull-bear-market"
   ],
   "queue": [
     "macd",
@@ -36,11 +41,6 @@
     "rsi",
     "support-resistance",
     "pe-ratio",
-    "st-stock",
-    "registration-system",
-    "block-trade",
-    "stock-index-futures",
-    "bull-bear-market",
     "market-cap",
     "float-shares",
     "allotment",
