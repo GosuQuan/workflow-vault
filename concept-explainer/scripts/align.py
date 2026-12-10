@@ -4,7 +4,7 @@
 引擎里镜头里的每条标注、每一行数字都按**短句序号**出现（时间轴里每个镜头的 phrases 列表）：
 - title：head 在第 1 句前 0.5 秒，line 第 1 句，tag 第 2 句
 - example：lead 第 1 句，第 i 条 items 在第 i+1 句
-- compare：左标题第 1 句，左条目第 2 句起，右标题第 3 句，右条目第 4 句起
+- compare：左标题第 1 句，左条目第 2 句起（len(left) 条），右标题第 2+len(left) 句，右条目再往后（两栏都能写多条）
 - numbers：第 i 行在第 i 句，脚注在第 len(rows)+1 句
 - chart：标注 i 在第 i+1 句，字幕在第 len(points)+1 句
 - risk：正文第 1 句
@@ -82,16 +82,13 @@ def align(spec, verbose=True):
         elif t == "compare":
             left = s.get("left") or []
             right = s.get("right") or []
-            need = 3 + len(right)
+            # 引擎取句：左标题第1句，左条目第2句起（len(left) 条），
+            # 右标题第 2+len(left) 句，右条目再往后。两栏都能写多条。
+            need = 2 + len(left) + len(right)
             if len(ps) < need:
                 print("  ❌ %s：compare 只有 %d 句，要 %d 句" % (head, len(ps), need))
                 bad += 1
             else:
-                # 引擎取句：左标题第1句，左条目第2句起，右标题第3句，右条目第4句起。
-                # 所以左栏只能有 1 条（否则会撞上右标题的时点）。
-                if len(left) > 1:
-                    print("  ❌ %s：compare 左栏只能 1 条，%d 条会和右标题抢同一句" % (head, len(left)))
-                    bad += 1
                 seq = ([s.get("leftTitle", "")] + list(left)
                        + [s.get("rightTitle", "")] + list(right))
                 for i, want in enumerate(seq):

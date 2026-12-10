@@ -42,6 +42,12 @@ ICON_TEXT = {
     "allotment": "份额",
     "ex-dividend": "婚宴",
     "blue-chip": "快递",
+    # 第 34–38 期
+    "growth-stock": "健身房",
+    "value-stock": "五金店",
+    "cyclical-stock": "煤场",
+    "index-fund": "复印店",
+    "fund-manager": "",
     # 更早的
     "fundamentals": "房本",
     "technical-analysis": "土豆",

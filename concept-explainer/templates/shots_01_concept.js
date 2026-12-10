@@ -88,14 +88,17 @@
       // 两侧标题必须同字号：原来按各自的字数选 role（≤5 字标题级、>5 字正文级），
       // 会出现左边 132px 大字、右边 54px 小字。改���统一用 title，字号按两侧较长的一条定。
       const ttlRef = [d.leftTitle || '', d.rightTitle || ''].sort((a, b) => b.length - a.length)[0];
+      // 左栏从第 1 句起，右栏从第 2+len(left) 句起：两栏各有自己的句子区间，都能写多条。
+      // 原来右标题固定在第 3 句，左栏只能 1 条（两条就会和右标题抢同一个时点）。
+      const OFF = [0, 1 + (d.left || []).length];
       sides.forEach((sd, si) => {
-        const a = clamp(prog(t, T(id, si * 2), 0.6));
+        const a = clamp(prog(t, T(id, OFF[si]), 0.6));
         panel(ctx, sd.b, sd.c, a);
         const ttl = sd.t || '';
         textBlock(ctx, ttl, inset(sd.b, [30 * U, 24 * U, 30 * U, 30 * U]), { role: 'title', valign: 'top', color: sd.c, alpha: a, sizeText: ttlRef });
         const lsRef = sd.ls.slice().sort((x, y) => String(y).length - String(x).length)[0] || '';
         sd.ls.forEach((s, i) => {
-          const at = T(id, si * 2 + 1 + i);
+          const at = T(id, OFF[si] + 1 + i);
           const y = sd.b.y + sd.b.h - (sd.ls.length - i) * 86 * U - 26 * U;
           CM.dot(ctx, sd.b.x + 48 * U, y - 12 * U, 10 * U, sd.c, clamp(prog(t, at, 0.4)));
           textBlock(ctx, s, { x: sd.b.x + 76 * U, y: y - 42 * U, w: sd.b.w - 116 * U, h: 66 * U }, { role: 'body', valign: 'middle', color: COL.ink, alpha: clamp(prog(t, at, 0.4)), sizeText: lsRef });

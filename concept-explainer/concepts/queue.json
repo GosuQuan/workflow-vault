@@ -32,7 +32,12 @@
     "float-shares",
     "allotment",
     "ex-dividend",
-    "blue-chip"
+    "blue-chip",
+    "growth-stock",
+    "value-stock",
+    "cyclical-stock",
+    "index-fund",
+    "fund-manager"
   ],
   "queue": [
     "macd",
@@ -46,11 +51,6 @@
     "rsi",
     "support-resistance",
     "pe-ratio",
-    "growth-stock",
-    "value-stock",
-    "cyclical-stock",
-    "index-fund",
-    "fund-manager",
     "fund-fee",
     "fund-nav",
     "stop-loss",
