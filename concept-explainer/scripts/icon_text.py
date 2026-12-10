@@ -36,6 +36,12 @@ ICON_TEXT = {
     "block-trade": "花店",
     "stock-index-futures": "交易所",
     "bull-bear-market": "",
+    # 第 29–33 期
+    "market-cap": "连锁超市",
+    "float-shares": "装修公司",
+    "allotment": "份额",
+    "ex-dividend": "婚宴",
+    "blue-chip": "快递",
     # 更早的
     "fundamentals": "房本",
     "technical-analysis": "土豆",

@@ -27,7 +27,12 @@
     "registration-system",
     "block-trade",
     "stock-index-futures",
-    "bull-bear-market"
+    "bull-bear-market",
+    "market-cap",
+    "float-shares",
+    "allotment",
+    "ex-dividend",
+    "blue-chip"
   ],
   "queue": [
     "macd",
@@ -41,11 +46,6 @@
     "rsi",
     "support-resistance",
     "pe-ratio",
-    "market-cap",
-    "float-shares",
-    "allotment",
-    "ex-dividend",
-    "blue-chip",
     "growth-stock",
     "value-stock",
     "cyclical-stock",
