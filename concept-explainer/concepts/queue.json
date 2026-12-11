@@ -47,7 +47,12 @@
     "diversification",
     "correlation",
     "beta-alpha",
-    "annualized-return"
+    "annualized-return",
+    "volatility",
+    "max-drawdown",
+    "sharpe-ratio",
+    "market-neutral",
+    "margin-trading"
   ],
   "queue": [
     "macd",
@@ -60,10 +65,6 @@
     "moving-average",
     "rsi",
     "support-resistance",
-    "pe-ratio",
-    "volatility",
-    "max-drawdown",
-    "sharpe-ratio",
-    "market-neutral"
+    "pe-ratio"
   ]
 }

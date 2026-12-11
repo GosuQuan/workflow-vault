@@ -60,6 +60,12 @@ ICON_TEXT = {
     "correlation": "西瓜摊",
     "beta-alpha": "奶茶店",
     "annualized-return": "会员",
+    # 第 49–53 期
+    "volatility": "渡船",
+    "max-drawdown": "缆车",
+    "sharpe-ratio": "骑手",
+    "market-neutral": "球队",
+    "margin-trading": "分期",
     # 更早的
     "fundamentals": "房本",
     "technical-analysis": "土豆",
