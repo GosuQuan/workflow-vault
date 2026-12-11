@@ -55,16 +55,15 @@
     "margin-trading"
   ],
   "queue": [
-    "macd",
-    "technical-analysis",
-    "policy",
-    "news",
-    "fundamentals",
-    "volume",
-    "candlestick",
-    "moving-average",
-    "rsi",
-    "support-resistance",
-    "pe-ratio"
+    "excess-return",
+    "peg-ratio",
+    "dividend-yield",
+    "convertible-bond",
+    "dragon-tiger-list",
+    "financing-balance",
+    "chip-distribution",
+    "gap",
+    "island-reversal",
+    "head-shoulders-top"
   ]
 }
