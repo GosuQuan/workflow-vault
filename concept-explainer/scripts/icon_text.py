@@ -54,6 +54,12 @@ ICON_TEXT = {
     "stop-loss": "租车",
     "take-profit": "二手店",
     "position-sizing": "装修",
+    # 第 44–48 期
+    "risk-reward-ratio": "盲盒",
+    "diversification": "水果摊",
+    "correlation": "西瓜摊",
+    "beta-alpha": "奶茶店",
+    "annualized-return": "会员",
     # 更早的
     "fundamentals": "房本",
     "technical-analysis": "土豆",

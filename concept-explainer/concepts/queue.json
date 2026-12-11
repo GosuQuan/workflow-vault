@@ -42,7 +42,12 @@
     "fund-nav",
     "stop-loss",
     "take-profit",
-    "position-sizing"
+    "position-sizing",
+    "risk-reward-ratio",
+    "diversification",
+    "correlation",
+    "beta-alpha",
+    "annualized-return"
   ],
   "queue": [
     "macd",
@@ -56,11 +61,6 @@
     "rsi",
     "support-resistance",
     "pe-ratio",
-    "risk-reward-ratio",
-    "diversification",
-    "correlation",
-    "beta-alpha",
-    "annualized-return",
     "volatility",
     "max-drawdown",
     "sharpe-ratio",
