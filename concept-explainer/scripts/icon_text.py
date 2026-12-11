@@ -66,6 +66,12 @@ ICON_TEXT = {
     "sharpe-ratio": "骑手",
     "market-neutral": "球队",
     "margin-trading": "分期",
+    # 第 54–58 期
+    "peg-ratio": "营业厅",
+    "dividend-yield": "房东",
+    "convertible-bond": "小店",
+    "dragon-tiger-list": "操场",
+    "gap": "票务",
     # 更早的
     "fundamentals": "房本",
     "technical-analysis": "土豆",

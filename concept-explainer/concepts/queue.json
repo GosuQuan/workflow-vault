@@ -55,15 +55,10 @@
     "margin-trading"
   ],
   "queue": [
-    "excess-return",
-    "peg-ratio",
-    "dividend-yield",
-    "convertible-bond",
-    "dragon-tiger-list",
-    "financing-balance",
     "chip-distribution",
-    "gap",
     "island-reversal",
-    "head-shoulders-top"
+    "head-shoulders-top",
+    "financing-balance",
+    "excess-return"
   ]
 }
