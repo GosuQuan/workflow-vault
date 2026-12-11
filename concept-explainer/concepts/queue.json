@@ -52,7 +52,12 @@
     "max-drawdown",
     "sharpe-ratio",
     "market-neutral",
-    "margin-trading"
+    "margin-trading",
+    "peg-ratio",
+    "dividend-yield",
+    "convertible-bond",
+    "dragon-tiger-list",
+    "gap"
   ],
   "queue": [
     "chip-distribution",
