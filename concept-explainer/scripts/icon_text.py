@@ -48,6 +48,12 @@ ICON_TEXT = {
     "cyclical-stock": "煤场",
     "index-fund": "复印店",
     "fund-manager": "",
+    # 第 39–43 期
+    "fund-fee": "健身房",
+    "fund-nav": "洗衣店",
+    "stop-loss": "租车",
+    "take-profit": "二手店",
+    "position-sizing": "装修",
     # 更早的
     "fundamentals": "房本",
     "technical-analysis": "土豆",

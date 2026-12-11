@@ -101,6 +101,8 @@ chart 还能叠更多东西：`mas` 画多条均线（均线概念用 `{n:5}` �
 | `scripts/round3.py` / `scripts/gen-round3.py` | 第 19–23 期（解禁/北向/定投/ETF/财报）的数据与讲稿 |
 | `scripts/round4.py` / `scripts/gen-round4.py` | 第 24–28 期（ST 股/注册制/大宗交易/股指期货/牛熊）的数据与讲稿 |
 | `scripts/round5.py` / `scripts/gen-round5.py` | 第 29–33 期（市值/流通股本/配股/除息/蓝筹）的数据与讲稿 |
+| `scripts/round6.py` / `scripts/gen-round6.py` | 第 34–38 期（成长股/价值股/周期股/指数基金/基金经理）的数据与讲稿 |
+| `scripts/round7.py` / `scripts/gen-round7.py` | 第 39–43 期（基金费用/基金净值/止损/止盈/仓位）的数据与讲稿 |
 | `scripts/lucid-template.py` | 自动定位 Lucid 引擎的 template 目录（插件升级后路径会变，别写死） |
 | `scripts/tts-batch.sh` | 一轮所有概念批量配音+时间轴，概念 id 走参数 |
 | `scripts/render-round.sh` | 一轮所有概念串行渲染（内部用 run-episode.sh 抢锁） |
@@ -147,3 +149,8 @@ chart 还能叠更多东西：`mas` 画多条均线（均线概念用 `{n:5}` �
 | 36 | 周期股：跟着行业一起起落 | 54 秒 |
 | 37 | 指数基金：抄指数的作业 | 54 秒 |
 | 38 | 基金经理：替你挑股的那个人 | 54 秒 |
+| 39 | 基金费用：看不见的扣款 | 54 秒 |
+| 40 | 基金净值：每份基金值多少 | 54 秒 |
+| 41 | 止损：认错的价钱 | 54 秒 |
+| 42 | 止盈：赚到的落袋为安 | 54 秒 |
+| 43 | 仓位：这一次买多少 | 54 秒 |

@@ -37,7 +37,12 @@
     "value-stock",
     "cyclical-stock",
     "index-fund",
-    "fund-manager"
+    "fund-manager",
+    "fund-fee",
+    "fund-nav",
+    "stop-loss",
+    "take-profit",
+    "position-sizing"
   ],
   "queue": [
     "macd",
@@ -51,11 +56,6 @@
     "rsi",
     "support-resistance",
     "pe-ratio",
-    "fund-fee",
-    "fund-nav",
-    "stop-loss",
-    "take-profit",
-    "position-sizing",
     "risk-reward-ratio",
     "diversification",
     "correlation",
